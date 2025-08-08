@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: car_crm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: car_crm_db
+      POSTGRES_USER: caruser
+      POSTGRES_PASSWORD: mypass123
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - car_crm_network
+
+networks:
+  car_crm_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
